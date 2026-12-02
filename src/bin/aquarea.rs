@@ -272,7 +272,7 @@ fn parse_hex(text: &str) -> Result<Vec<u8>> {
         if token.is_empty() {
             continue;
         }
-        if token.len() % 2 != 0 || !token.chars().all(|c| c.is_ascii_hexdigit()) {
+        if token.len() % 2 == 1 || !token.chars().all(|c| c.is_ascii_hexdigit()) {
             // Lines from a log can contain timestamps or words; skip anything that is not hex.
             if token.chars().all(|c| c.is_ascii_hexdigit()) {
                 return Err(format!("odd number of hex digits in `{token}`").into());
