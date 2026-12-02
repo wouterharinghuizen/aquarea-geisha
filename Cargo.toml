@@ -1,0 +1,32 @@
+[package]
+name = "aquarea-geisha"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.81"
+authors = ["Wouter Haringhuizen"]
+description = "no_std codec for the Panasonic Aquarea F-series (\"Geisha\") wall controller protocol: 960 baud 8E1 inverted line, 4-byte frames, registers and heating curve shift."
+license = "MIT"
+repository = "https://github.com/wouterharinghuizen/aquarea-geisha"
+readme = "README.md"
+keywords = ["panasonic", "aquarea", "heat-pump", "no-std", "embedded"]
+categories = ["embedded", "no-std", "parser-implementations", "command-line-utilities"]
+
+[features]
+default = ["cli"]
+# The command line tool. The library itself is always `no_std` and allocation-free.
+cli = ["dep:clap"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"], optional = true }
+
+[[bin]]
+name = "aquarea"
+path = "src/bin/aquarea.rs"
+required-features = ["cli"]
+
+[[example]]
+name = "bench_handshake"
+
+[profile.release]
+lto = true
+codegen-units = 1
